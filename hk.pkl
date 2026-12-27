@@ -1,0 +1,20 @@
+// Git hooks (https://hk.jdx.dev): format the staged files, then check the project.
+amends "hk:/Config.pkl"
+
+hooks {
+  ["pre-commit"] {
+    fix = true
+    stash = "git"
+    steps {
+      ["fmt"] {
+        glob = List("impl/python/**/*.py")
+        check = "\"$(mise -C impl/elide which elide)\" fmt --check {{files}}"
+        fix = "\"$(mise -C impl/elide which elide)\" fmt {{files}}"
+      }
+      ["check"] {
+        depends = "fmt"
+        check = "cd impl/elide && mise exec -- elide check --only lint ../python/ciabot"
+      }
+    }
+  }
+}

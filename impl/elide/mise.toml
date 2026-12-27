@@ -1,5 +1,5 @@
 [tools."github:elide-dev/elide"]
-version = "1.7.0+20261205"
+version = "1.7.0"
 bin_path = "bin"
 
 [tools."github:elide-dev/elide".platforms]
@@ -22,11 +22,12 @@ run = "elide --allow-env python -m ciabot"
 
 [tasks.test]
 description = "Run the Python unit tests and shared spec cases on Elide"
-run = "elide python -m pytest -q ../python/tests"
+run = "elide python -m pytest -q --junitxml=.dev/reports/pytest.xml ../python/tests"
 
 [tasks.lint]
 description = "Check formatting and lint the shared Python implementation"
 run = [
+  "elide check --only lint ../python/ciabot",
   "elide ruff format --check ../python/ciabot ../python/tests",
   "elide ruff check ../python/ciabot ../python/tests",
 ]
