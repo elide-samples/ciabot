@@ -9,8 +9,11 @@ macos-arm64 = { asset_pattern = "elide.macos-arm64.tgz" }
 
 [tasks.setup]
 description = "Install Elide Python and the shared bot and test dependencies"
+run = ["elide setup python", { task = "deps" }]
+
+[tasks.deps]
+description = "Install the shared bot and test dependencies"
 run = [
-  "elide setup python",
   "./build-audioop.sh .dev/wheels",
   "elide uv install --find-links .dev/wheels -r ../python/requirements-test.txt",
   "elide uv check",
