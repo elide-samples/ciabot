@@ -8,8 +8,8 @@ linux-arm64 = { asset_pattern = "elide.linux-arm64.tgz" }
 macos-arm64 = { asset_pattern = "elide.macos-arm64.tgz" }
 
 [tasks.setup]
-description = "Install Elide Python and the shared bot and test dependencies"
-run = ["elide setup python", { task = "deps" }]
+description = "Install Elide Python, LLVM and the shared bot and test dependencies"
+run = ["elide setup python llvm", { task = "deps" }]
 
 [tasks.deps]
 description = "Install the shared bot and test dependencies"

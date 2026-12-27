@@ -14,7 +14,7 @@ mise run setup
 mise run check
 ```
 
-Setup installs Elide's Python component, builds the `audioop-lts` wheel that discord.py imports on Python 3.13, and uses Elide's uv to install the bot and pytest. Setup compiles the upstream source with `elide cc` and Elide's GraalPy headers. Elide keeps this project's packages under `.dev/dependencies/pypi/site-packages`.
+Setup installs Elide's Python and LLVM components, builds the `audioop-lts` wheel that discord.py imports on Python 3.13, and uses Elide's uv to install the bot and pytest. Setup compiles the upstream source with `elide cc` and Elide's GraalPy headers. Elide keeps this project's packages under `.dev/dependencies/pypi/site-packages`.
 
 The individual checks are `mise run lint` (Ruff lint and format), `mise run types` (ty on the bot package) and `mise run test` (pytest on Elide). The tests use Discord test doubles and require no token.
 
