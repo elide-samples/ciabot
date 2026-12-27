@@ -1,6 +1,6 @@
 # CIABot on Elide
 
-This directory runs the Python bot on the Elide `1.7.0`. The `ciabot` symlink points to the package in `../python`. Both runtimes use the same Discord commands, SQLite schema, unit tests and shared spec cases.
+This directory runs the Python bot on Elide `1.7.0-rc.4`. The `ciabot` symlink points to the package in `../python`. Both runtimes use the same Discord commands, SQLite schema, unit tests and shared spec cases.
 
 ## Setup
 

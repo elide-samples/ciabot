@@ -23,7 +23,7 @@ from this repo.
 
 ## Common commands for Elide
 
-From the repository root, install the pinned Elide 1.7.0 release and the Python dependencies once.
+From the repository root, install the pinned Elide 1.7.0-rc.4 release and the Python dependencies once.
 You’ll need mise and your platform’s development headers and linker. [Setup details](impl/elide/README.md#setup)
 
 ```sh
