@@ -54,6 +54,8 @@ jobs:
           components: python
           no_cache: true
 
+      - name: Install Elide components
+        run: elide setup llvm
       - name: Register the installed Elide runtime with mise
         env:
           ELIDE_VERSION: ${{ steps.toolchain.outputs.version }}
